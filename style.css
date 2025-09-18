@@ -1,0 +1,348 @@
+/* Variables CSS pour un thème cohérent */
+:root {
+    --dice-size: 120px;
+    --dice-color: #f8f8f8;
+    --dice-border: #e0e0e0;
+    --dot-color: #2c2c2c;
+    --shadow-color: rgba(0, 0, 0, 0.3);
+    --light-shadow: rgba(255, 255, 255, 0.8);
+    --background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --surface-color: #ffffff;
+    --text-color: #333333;
+    --accent-color: #4f46e5;
+}
+
+/* Reset et base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: var(--text-color);
+}
+
+.container {
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+}
+
+/* Zone du dé */
+.dice-area {
+    background: var(--surface-color);
+    border-radius: 20px;
+    padding: 40px;
+    margin-bottom: 30px;
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.1),
+        0 10px 20px rgba(0, 0, 0, 0.05);
+}
+
+.dice-container {
+    perspective: 1000px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 200px;
+}
+
+/* Le dé 3D réaliste */
+.dice {
+    position: relative;
+    width: var(--dice-size);
+    height: var(--dice-size);
+    transform-style: preserve-3d;
+    transition: transform 1.2s cubic-bezier(0.4, 0.0, 0.2, 1);
+    transform: rotateX(-15deg) rotateY(25deg);
+}
+
+/* Faces du dé avec éclairage réaliste */
+.face {
+    position: absolute;
+    width: var(--dice-size);
+    height: var(--dice-size);
+    background: var(--dice-color);
+    border: 2px solid var(--dice-border);
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 15px;
+}
+
+/* Positionnement 3D des faces */
+.front  { 
+    transform: translateZ(calc(var(--dice-size) / 2)); 
+    background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+    box-shadow: inset 2px 2px 4px var(--light-shadow);
+}
+.back   { 
+    transform: translateZ(calc(var(--dice-size) / -2)) rotateY(180deg); 
+    background: linear-gradient(135deg, #f0f0f0 0%, #e8e8e8 100%);
+}
+.right  { 
+    transform: translateX(calc(var(--dice-size) / 2)) rotateY(90deg); 
+    background: linear-gradient(135deg, #f5f5f5 0%, #ebebeb 100%);
+    box-shadow: inset -2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+.left   { 
+    transform: translateX(calc(var(--dice-size) / -2)) rotateY(-90deg); 
+    background: linear-gradient(135deg, #e8e8e8 0%, #dcdcdc 100%);
+    box-shadow: inset 2px 2px 4px rgba(0, 0, 0, 0.15);
+}
+.top    { 
+    transform: translateY(calc(var(--dice-size) / -2)) rotateX(90deg); 
+    background: linear-gradient(135deg, #ffffff 0%, #f8f8f8 100%);
+    box-shadow: inset 0px 2px 4px var(--light-shadow);
+}
+.bottom { 
+    transform: translateY(calc(var(--dice-size) / 2)) rotateX(-90deg); 
+    background: linear-gradient(135deg, #e0e0e0 0%, #d4d4d4 100%);
+    box-shadow: inset 0px -2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Points du dé réalistes */
+.dot {
+    width: 16px;
+    height: 16px;
+    background: var(--dot-color);
+    border-radius: 50%;
+    position: absolute;
+    box-shadow: 
+        inset 1px 1px 2px rgba(0, 0, 0, 0.3),
+        0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Positionnement des points selon les règles d'un vrai dé */
+.center { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.top-left { top: 25%; left: 25%; }
+.top-right { top: 25%; right: 25%; }
+.bottom-left { bottom: 25%; left: 25%; }
+.bottom-right { bottom: 25%; right: 25%; }
+.center-left { top: 50%; left: 25%; transform: translateY(-50%); }
+.center-right { top: 50%; right: 25%; transform: translateY(-50%); }
+
+
+
+/* Contrôles */
+.controls {
+    background: var(--surface-color);
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.roll-button {
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 15px 30px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 auto 20px;
+    box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+}
+
+.roll-button:hover {
+    background: #4338ca;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
+}
+
+.roll-button:active {
+    transform: translateY(0);
+}
+
+.roll-button:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.result-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.result-value {
+    background: #f3f4f6;
+    padding: 8px 16px;
+    border-radius: 8px;
+    min-width: 40px;
+    font-weight: 600;
+    color: var(--accent-color);
+}
+
+/* Section historique */
+.history-section {
+    background: var(--surface-color);
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.history-header h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.clear-button {
+    background: #ef4444;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.clear-button:hover {
+    background: #dc2626;
+}
+
+
+
+.history-list {
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-bottom: 5px;
+    background: #f9fafb;
+    transition: background 0.2s ease;
+}
+
+.history-item:hover {
+    background: #f3f4f6;
+}
+
+.history-item:last-child {
+    margin-bottom: 0;
+}
+
+.roll-number {
+    font-weight: 600;
+    color: var(--accent-color);
+    font-size: 18px;
+}
+
+.roll-time {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.no-history {
+    text-align: center;
+    color: #9ca3af;
+    font-style: italic;
+    padding: 20px;
+}
+
+/* Animations de lancement */
+@keyframes rollDice {
+    0% { transform: rotateX(-15deg) rotateY(25deg); }
+    25% { transform: rotateX(185deg) rotateY(205deg); }
+    50% { transform: rotateX(365deg) rotateY(385deg); }
+    75% { transform: rotateX(545deg) rotateY(565deg); }
+    100% { transform: rotateX(720deg) rotateY(720deg); }
+}
+
+.dice.rolling {
+    animation: rollDice 1.2s cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+/* États finaux pour chaque face */
+.dice.show-1 { transform: rotateX(-15deg) rotateY(25deg); }
+.dice.show-2 { transform: rotateX(-15deg) rotateY(205deg); }
+.dice.show-3 { transform: rotateX(-15deg) rotateY(-65deg); }
+.dice.show-4 { transform: rotateX(-15deg) rotateY(115deg); }
+.dice.show-5 { transform: rotateX(-105deg) rotateY(25deg); }
+.dice.show-6 { transform: rotateX(75deg) rotateY(25deg); }
+
+/* Responsive */
+@media (max-width: 600px) {
+    :root {
+        --dice-size: 100px;
+    }
+    
+    .container {
+        padding: 10px;
+    }
+    
+    .dice-area {
+        padding: 30px 20px;
+    }
+    
+    .controls, .history-section {
+        padding: 20px;
+    }
+    
+    .stats {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .history-header {
+        flex-direction: column;
+        gap: 15px;
+        align-items: stretch;
+    }
+    
+    .dot {
+        width: 12px;
+        height: 12px;
+    }
+}
+
+
+
+/* Animation de célébration pour les bons résultats */
+@keyframes celebrate {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.result-value.celebrate {
+    animation: celebrate 0.6s ease-in-out;
+}

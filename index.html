@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dé 3D Réaliste</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="dice-area">
+            <div class="dice-container">
+                <div class="dice" id="dice">
+                    <div class="face front">
+                        <div class="dot center"></div>
+                    </div>
+                    <div class="face back">
+                        <div class="dot top-left"></div>
+                        <div class="dot bottom-right"></div>
+                    </div>
+                    <div class="face right">
+                        <div class="dot top-left"></div>
+                        <div class="dot center"></div>
+                        <div class="dot bottom-right"></div>
+                    </div>
+                    <div class="face left">
+                        <div class="dot top-left"></div>
+                        <div class="dot top-right"></div>
+                        <div class="dot bottom-left"></div>
+                        <div class="dot bottom-right"></div>
+                    </div>
+                    <div class="face top">
+                        <div class="dot top-left"></div>
+                        <div class="dot top-right"></div>
+                        <div class="dot center"></div>
+                        <div class="dot bottom-left"></div>
+                        <div class="dot bottom-right"></div>
+                    </div>
+                    <div class="face bottom">
+                        <div class="dot top-left"></div>
+                        <div class="dot top-right"></div>
+                        <div class="dot center-left"></div>
+                        <div class="dot center-right"></div>
+                        <div class="dot bottom-left"></div>
+                        <div class="dot bottom-right"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="rollBtn" class="roll-button">
+                <span class="button-text">Lancer le dé</span>
+                <span class="button-icon">🎲</span>
+            </button>
+            <div class="result-display" id="result">
+                <span class="result-label">Résultat :</span>
+                <span class="result-value" id="resultValue">-</span>
+            </div>
+        </div>
+
+        <div class="history-section">
+            <div class="history-header">
+                <h3>Historique des lancers</h3>
+                <button id="clearHistory" class="clear-button">Effacer</button>
+            </div>
+
+            <div class="history-list" id="historyList">
+                <div class="no-history">Aucun lancer pour le moment</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
